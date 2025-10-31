@@ -12,6 +12,9 @@
             color: red;
             display: none;
         }
+        .border {
+            border: 1px solid red;
+        }
     </style>
 </head>
 
@@ -40,12 +43,14 @@
         input2 сделайте, в случае ошибки, #input2Error видимым.
         */
         let input1 = document.querySelector("#input1");
-        let input3 = document.querySelector("#input2");
+        let input2 = document.querySelector("#input2");
 
         let addBtn = document.querySelector("#add-btn");
         let remBtn = document.querySelector("#rem-btn");
         let mulBtn = document.querySelector("#mul-btn");
         let divBtn = document.querySelector("#div-btn");
+
+
 
         addBtn.addEventListener("click", function () {
             alert(Number(input1.value) + Number(input2.value));
@@ -61,6 +66,18 @@
 
         divBtn.addEventListener("click", function () {
             alert(input1.value / input2.value);
+        });
+
+        let resetBtn = document.getElementById("reset-btn").addEventListener("click",function(){
+                input1.value = " ";
+                input2.value = " ";
+            input1.classList.add("border");
+            input2.classList.add("border");
+
+            let span1 = document.getElementById("input1Error");
+            span1.style.display = "block";      
+            let span2 = document.getElementById("input2Error");
+            span2.style.display = "block";    
         });
     </script>
 </body>
